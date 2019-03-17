@@ -1,14 +1,63 @@
 # USER API
+
 ## v1/users
 ### POST
 Create new user.
-### DELETE
-Delete user.
+#### Request parameters
+`Body:
+{
+   "username":"<username>",
+   "password":"<password>"
+}`
+#### Response
+Success: 201
+Failure: 400
+
+
 ## v1/token
 ### POST
-Returns authentication token.
+Returns JWT authentication token and refresh token in login process or new JWT token in token refresh process.
+#### Request parameters
+##### Login:
+`Body:
+{
+   "username":"<username>",
+   "password":"<password>"
+}`
+##### Token refresh:
+`Body:
+{
+   "refresh-token":"<refresh-token>"
+}
+`
+#### Response
+##### Login:
+Success: 200
+`{
+   "access-token":"<access-token>",
+   "refresh-token":"<refresh-token>"
+}`
+
+Failure: 400, 401
+##### Token refresh:
+Success: 200
+`{
+   "access-token":"<access-token>"
+}`
+
+Failure: 400, 401
+
 ### DELETE
-Invalidates token.
+Invalidates refresh token.
+
+`Body:
+{
+   "refresh-token":"<refresh-token>"
+}
+`
+
+Success: 200
+Failure: 400
 ***
 
 # DATA API (API Gateway)
