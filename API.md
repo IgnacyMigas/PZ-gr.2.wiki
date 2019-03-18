@@ -4,11 +4,13 @@
 ### POST
 Create new user.
 #### Request parameters
-`Body:
+Body:
+``` 
 {
    "username":"<username>",
    "password":"<password>"
-}`
+}
+```
 #### Response
 Success: 201
 Failure: 400
@@ -19,42 +21,50 @@ Failure: 400
 Returns JWT authentication token and refresh token in login process or new JWT token in token refresh process.
 #### Request parameters
 ##### Login:
-`Body:
+Body:
+```
 {
    "username":"<username>",
    "password":"<password>"
-}`
+}
+```
 ##### Token refresh:
-`Body:
+Body:
+```
 {
    "refresh-token":"<refresh-token>"
 }
-`
+```
 #### Response
 ##### Login:
 Success: 200
-`{
+```
+{
    "access-token":"<access-token>",
    "refresh-token":"<refresh-token>"
-}`
+}
+```
 
 Failure: 400, 401
 ##### Token refresh:
 Success: 200
-`{
+```
+{
    "access-token":"<access-token>"
-}`
+}
+```
 
 Failure: 400, 401
 
 ### DELETE
 Invalidates refresh token.
 
-`Body:
+Body:
+```
 {
    "refresh-token":"<refresh-token>"
 }
-`
+```
 
 Success: 200
 Failure: 400
@@ -66,10 +76,11 @@ Failure: 400
 Returns an object containing a list of all metrics in the system.
 #### Parameters
 Header:
-`{
+```
+{
    "access-token":"<access-token>"
-}`
-
+}
+```
 URL:
 
 |Name|Required|Description|Default value|
@@ -78,12 +89,19 @@ URL:
 |meta|optional|Adds to response object list description of metrics in the system|false|
 #### Response
 Success: 200
-`{
-   "metrics":[{}],
+```
+{
+   "metrics":[
+                {
+                   "metric-id": "<id of metric>",
+                   "monitor-id": "<unique name of monitor>"
+                }
+             ],
    "meta":{
       "types":[]
    }
-}`
+}
+```
 
 Failure: 400, 401
 
@@ -91,24 +109,30 @@ Failure: 400, 401
 Creates a new compound metric in a monitor containing a simple metric(s) on which the compound metric is based on. 
 #### Parameters
 Header:
-`{
+```
+{
    "access-token":"<access-token>"
-}`
+}
+```
 
 Body: 
-`{  
+```
+{  
    "type":"<type of compound metric>",
-   "ids":[<list of metrics' ids on which new metric is based>]
-}`
+   "metric-ids":[<list of metrics' ids on which new metric is based>],
+   "monitor-id": "<unique name of monitor>",
+   "unit":"<units of measurement>"
+}
+```
 
 #### Response
 Success: 201 
-`{
-   "type":"<type of metric>",
-   "id":"<id>",
-   "host-id":"<host-id>",
-   "user-id":"<user-id>"
-}`
+```
+{
+   "metric-id":"<id of metric>",
+   "monitor-id": "<unique name of monitor>"
+}
+```
 
 Failure: 400, 401
 
@@ -117,18 +141,29 @@ Failure: 400, 401
 Returns metric's info.
 #### Parameters
 Header:
-`{
+```
+{
    "access-token":"<access-token>"
-}`
+}
+```
+URL:
+
+|Name|Required|Description|Default value|
+|----|--------|-----------|-------------|
+|monitor-id|optional|Optimizes API gateway - Monitors communication||
 
 #### Response
 Success: 200 
-`{
+```
+{
    "type":"<type of metric>",
    "id":"<id>",
+   "unit":"<units of measurement>",
    "host-id":"<host-id>",
-   "user-id":"<user-id>"
-}`
+   "user-id":"<user-id>",
+   "monitor-id":"<unique name of monitor>"
+}
+```
 
 Failure: 401
 
@@ -136,9 +171,11 @@ Failure: 401
 Deletes the metric(only compound metrics). Metric can only be removed by the creator.
 #### Parameters
 Header:
-`{
+```
+{
    "access-token":"<access-token>"
-}`
+}
+```
 
 #### Response
 Success: 200
@@ -150,10 +187,258 @@ Failure: 401
 Returns [n] latest measurements for the metric.
 #### Parameters
 Header:
-`{
+```
+{
    "access-token":"<access-token>"
-}`
+}
+```
+URL:
 
+|Name|Required|Description|Default value|
+|----|--------|-----------|-------------|
+|   n|optional|Limits number of returned measurements to [n]|n| 
+|from|optional|Returns [n] measurements since specified date. If from and to specified whole interval is returned||
+|  to|optional|Returns [n] latest measurements until specified date. If from and to specified whole interval is returned||
+| all|optional|Returns all measurements| false| 
+|monitor-id|optional|Optimizes API gateway - Monitors communication||
+#### Response
+Success: 200
+```
+[
+   {
+      "val":"<measurement value>",
+      "ts":"<timestamp>"
+   }
+]
+```
+Failure: 400, 401
+
+## v1/hosts
+### GET
+Returns a list of all hosts in the system.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+URL:
+
+|Name|Required|Description|Default value|
+|----|--------|-----------|-------------|
+|name|optional|Returns hosts matching exact name.||
+|name_like|optional|Returns hosts with name containing given phrase.||
+|top|optional|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.||
+|metric_type|optional|Specifies type of metric for top operation.||
+#### Response
+Success: 200
+```
+[
+   {
+      "host-id":"<host id>",
+      "monitor-id": "<unique name of monitor>"
+   }
+]
+```
+
+Failure: 400, 401
+
+
+## v1/hosts/:id
+### GET
+Returns host info.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+URL:
+
+|Name|Required|Description|Default value|
+|----|--------|-----------|-------------|
+|monitor-id|optional|Optimizes API gateway - Monitors communication||
+#### Response
+Success: 200
+```
+[
+   {
+      "host-id":"<host id>",
+      "metrics": [
+                    {
+                        "type":"<type of metric>",
+                        "metric-id":"<metric-id>",
+                        "unit":"<units of measurement>",
+                        "host-id":"<host-id>",
+                        "user-id":"<user-id>",
+                        "monitor-id":"<unique name of monitor>"
+                    }
+                 ]
+   }
+]
+```
+Failure: 401
+
+
+## v1/monitors
+### POST
+(FOR INTERNAL USE) Registers a new instance of a monitor in API Gateway.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+
+Body: 
+```
+{  
+   "monitor-id":"<unique name of the monitor>",
+   "api-endpoint":"<address of monitor's API endpoint>"
+}
+```
+#### Response
+Success: 201
+
+Failure: 400, 401, 409
+
+### DELETE
+(FOR INTERNAL USE) Removes an instance of a monitor from list of active monitors registered in the gateway.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+
+Body: 
+```
+{  
+   "monitor-id":"<unique name of the monitor>"
+}
+```
+#### Response:
+Success: 200
+
+Failure: 400, 401
+***
+
+# DATA API (Monitor)
+## v1/metrics
+### GET
+Returns a list of all metrics aggregated by the monitor.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+
+URL:
+
+|Name|Required|Description|Default value|
+|----|--------|-----------|-------------|
+|type|optional|Narrows down the list to contain only metrics of given type(s)||
+|meta|optional|Adds to response object list description of metrics in the system|false|
+#### Response
+Success: 200
+```
+{
+   "metrics":[
+                {
+                   "metric-id": "<id of metric>",
+                   "monitor-id":"<unique name of the monitor>"
+                }
+             ],
+   "meta":{
+      "types":[]
+   }
+}
+```
+Failure: 400, 401
+
+### POST
+Creates a compound metric.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+Body: 
+```
+{  
+   "type":"<type of compound metric>",
+   "metric-ids":[<list of metrics' ids on which new metric is based>],
+   "unit":"<units of measurement>"
+}
+```
+
+#### Response
+Success: 201 
+```
+{
+   "metric-id":"<id of metric>",
+   "monitor-id":"<unique name of the monitor>"
+}
+```
+Failure: 400, 401
+
+## v1/metrics/:id
+### GET
+Returns metrics info.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+#### Response
+Success: 200 
+```
+{
+   "type":"<type of metric>",
+   "metric-id":"<metric-id>",
+   "unit":"<units of measurement>",
+   "host-id":"<host-id>",
+   "user-id":"<user-id>",
+   "monitor-id":"<unique name of monitor>"
+}
+```
+Failure: 401
+
+### DELETE
+Removes a metric(applies only to compound metrics). Metric can only be removed by the creator.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+
+#### Response
+Success: 200
+
+Failure: 401
+
+## v1/metrics/:id/measurements
+### GET
+Returns a list of [n] latest measurements.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
 URL:
 
 |Name|Required|Description|Default value|
@@ -164,44 +449,128 @@ URL:
 | all|optional|Returns all measurements| false| 
 #### Response
 Success: 200
-``
+```
+[
+   {
+      "val":"<measurement value>",
+      "ts":"<timestamp>"
+   }
+]
+```
+Failure: 400, 401
+
+### POST
+(FOR INTERNAL USE) Adds new measurements.
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+Body:
+```
+[
+   {
+      "val":"<measurement value>",
+      "ts":"<timestamp>"
+   }
+]
+```
+#### Response
+Success: 201
 
 Failure: 400, 401
 
 ## v1/hosts
 ### GET
-Returns a list of all hosts in the system.
-## v1/hosts/:id
-### GET
-Returns host info.
-## v1/monitors
-### POST
-(FOR INTERNAL USE) Registers a new instance of a monitor in API Gateway.
-### DELETE
-(FOR INTERNAL USE) Removes an instance of a monitor from list of active monitors registered in the gateway.
-***
-
-# DATA API (Monitor)
-## v1/metrics
-### GET
-Returns a list of all metrics aggregated by the monitor.
-### POST
-Creates a compound metric.
-## v1/metrics/:id
-### GET
-Returns metrics info.
-### DELETE
-Removes a metric(applies only to compound metrics). Metric can only be removed by the creator.
-## v1/metrics/:id/measurements
-### GET
-Returns a list of [n] latest measurements.
-### POST
-(FOR INTERNAL USE) Adds new measurements.
-## v1/hosts
-### GET
 Returns a list of all host being monitored by the monitor.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+URL:
+
+|Name|Required|Description|Default value|
+|----|--------|-----------|-------------|
+|name|optional|Returns hosts matching exact name.||
+|name_like|optional|Returns hosts with name containing given phrase.||
+|top|optional|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.||
+|metric_type|optional|Specifies type of metric for top operation.||
+#### Response
+Success: 200
+```
+[
+   {
+      "host-id":"<host id>",
+      "monitor-id": "<unique name of monitor>"
+   }
+]
+```
+
+Failure: 400, 401
+
 ### POST
 (FOR INTERNAL USE) Registers a new host in the monitor. Also, registers metrics being collected at the host.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+
+Body: 
+```
+{  
+   "host-id":"<unique name of the host>",
+   "os":"<operating system>"
+   "metrics": [
+                 {
+                      "type":"<metric type>",
+                      "unit":"<measurement unit>",
+                      "metric-id":"<unique name of the metric>"
+                 }  
+              ]
+}
+```
+#### Response
+Success: 201
+
+Failure: 400, 401, 409
+
 ## v1/hosts/:id
 ### GET
 Returns host info.
+#### Parameters
+Header:
+```
+{
+   "access-token":"<access-token>"
+}
+```
+#### Response
+Success: 200
+```
+[
+   {
+      "host-id":"<host id>",
+      "os":"<operating system>"
+      "metrics": [
+                    {
+                       "type":"<type of metric>",
+                       "metric-id":"<metric-id>",
+                       "unit":"<units of measurement>",
+                       "host-id":"<host-id>",
+                       "user-id":"<user-id>",
+                       "monitor-id":"<unique name of monitor>"
+                     }
+                 ]
+     
+   }
+]
+```
+Failure: 401
+
