@@ -5,7 +5,7 @@
 Create new user.
 #### Request parameters
 Body:
-``` 
+```
 {
    "username":"<username>",
    "password":"<password>"
@@ -83,10 +83,12 @@ Header:
 ```
 URL:
 
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|type|optional|Narrows down the list to contain only metrics of given type(s)||
-|meta|optional|Adds to response object list description of metrics in the system|false|
+|  Name   |Required|  Type |   Description                                                             |Default value|
+|---------|--------|-------|---------------------------------------------------------------------------|-------------|
+|  type   |optional| String|Narrows down the list to contain only metrics of given type(s)             |             |
+|  meta   |optional|Boolean|Adds to response object list description of metrics in the system          |    false    |
+|recursive|optional|Boolean|Yields all information for each individual metrics (host, type etc)        |    false    |
+
 #### Response
 Success: 200
 ```
@@ -118,12 +120,19 @@ Header:
 Body: 
 ```
 {  
-   "type":"<type of compound metric>",
+   "kind":"<kind of compound metric>",
    "metric-ids":[<list of metrics' ids on which new metric is based>],
    "monitor-id": "<unique name of monitor>",
-   "unit":"<units of measurement>"
+   "type":"<type of measurement, as in primitives>"
 }
 ```
+
+Currently supported kinds:
+
+|   Name   |Arity|   Description                                      |     Additional parameters      |
+|----------|-----|----------------------------------------------------|--------------------------------|
+|moving-avg|  1  |Moving average over the part T time of measurements.| time (in seconds, default: 300)|
+
 
 #### Response
 Success: 201 
@@ -148,9 +157,9 @@ Header:
 ```
 URL:
 
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|monitor-id|optional|Optimizes API gateway - Monitors communication||
+|   Name   |Required|     Description                                                        |Default value|
+|----------|--------|------------------------------------------------------------------------|-------------|
+|monitor-id|optional|Optimized API gateway-Monitor communication if Monitor's id is as stated|             |
 
 #### Response
 Success: 200 
@@ -194,13 +203,14 @@ Header:
 ```
 URL:
 
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|   n|optional|Limits number of returned measurements to [n]|n| 
-|from|optional|Returns [n] measurements since specified date. If from and to specified whole interval is returned||
-|  to|optional|Returns [n] latest measurements until specified date. If from and to specified whole interval is returned||
-| all|optional|Returns all measurements| false| 
-|monitor-id|optional|Optimizes API gateway - Monitors communication||
+|   Name   |Required|   Type  |   Description                                                                                           |Default value|
+|----------|--------|---------|---------------------------------------------------------------------------------------------------------|-------------|
+|      n   |optional| Integer |Limits number of returned measurements to [n]                                                            |      n      |
+|   from   |optional|Timestamp|Returns [n] measurements since specified date. If from and to specified whole interval is returned       |             |
+|     to   |optional|Timestamp|Returns [n] latest measurements until specified date. If from and to specified whole interval is returned|             |
+|    all   |optional| Boolean |Returns all measurements                                                                                 |    false    |
+|monitor-id|optional|  String |Optimized API gateway-Monitor communication if Monitor's id is as stated                                 |             |
+
 #### Response
 Success: 200
 ```
@@ -225,12 +235,13 @@ Header:
 ```
 URL:
 
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|name|optional|Returns hosts matching exact name.||
-|name_like|optional|Returns hosts with name containing given phrase.||
-|top|optional|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.||
-|metric_type|optional|Specifies type of metric for top operation.||
+|    Name   |Required|  Type |   Description                                                                                                            |Default value|
+|-----------|--------|-------|--------------------------------------------------------------------------------------------------------------------------|-------------|
+|    name   |optional| String|Returns hosts matching exact name.                                                                                        |             |
+| name_like |optional| String|Returns hosts with name containing given phrase.                                                                          |             |
+|    top    |optional|Integer|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.|             |
+|metric_type|optional| String|Specifies type of metric to limit search. Must be present for top operation.                                              |             |
+
 #### Response
 Success: 200
 ```
@@ -257,9 +268,10 @@ Header:
 ```
 URL:
 
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|monitor-id|optional|Optimizes API gateway - Monitors communication||
+|   Name   |Required| Type |   Description                                                          |Default value|
+|----------|--------|------|------------------------------------------------------------------------|-------------|
+|monitor-id|optional|String|Optimized API gateway-Monitor communication if Monitor's id is as stated|             |
+
 #### Response
 Success: 200
 ```
@@ -332,19 +344,8 @@ Failure: 400, 401
 ### GET
 Returns a list of all metrics aggregated by the monitor.
 #### Parameters
-Header:
-```
-{
-   "access-token":"<access-token>"
-}
-```
+as for [User API](API#v1metrics)
 
-URL:
-
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|type|optional|Narrows down the list to contain only metrics of given type(s)||
-|meta|optional|Adds to response object list description of metrics in the system|false|
 #### Response
 Success: 200
 ```
@@ -365,20 +366,7 @@ Failure: 400, 401
 ### POST
 Creates a compound metric.
 #### Parameters
-Header:
-```
-{
-   "access-token":"<access-token>"
-}
-```
-Body: 
-```
-{  
-   "type":"<type of compound metric>",
-   "metric-ids":[<list of metrics' ids on which new metric is based>],
-   "unit":"<units of measurement>"
-}
-```
+as for [User API](API#parameters-1)
 
 #### Response
 Success: 201 
@@ -485,20 +473,8 @@ Failure: 400, 401
 ### GET
 Returns a list of all host being monitored by the monitor.
 #### Parameters
-Header:
-```
-{
-   "access-token":"<access-token>"
-}
-```
-URL:
+as for [User API](API#parameters-5)
 
-|Name|Required|Description|Default value|
-|----|--------|-----------|-------------|
-|name|optional|Returns hosts matching exact name.||
-|name_like|optional|Returns hosts with name containing given phrase.||
-|top|optional|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.||
-|metric_type|optional|Specifies type of metric for top operation.||
 #### Response
 Success: 200
 ```
