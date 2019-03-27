@@ -85,6 +85,7 @@ URL:
 
 |  Name   |Required|  Type |   Description                                                             |Default value|
 |---------|--------|-------|---------------------------------------------------------------------------|-------------|
+|name_like|optional| String|Narrows down the list to contain only metrics of name containing string    |             |
 |  type   |optional| String|Narrows down the list to contain only metrics of given type(s)             |             |
 |  meta   |optional|Boolean|Adds to response object list description of metrics in the system          |    false    |
 |recursive|optional|Boolean|Yields all information for each individual metrics (host, type etc)        |    false    |
