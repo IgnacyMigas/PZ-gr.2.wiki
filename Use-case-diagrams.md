@@ -1,4 +1,4 @@
 # Web client use case diagram
-![Web client](https://drive.google.com/open?id=1yJxZufTBKYjBtFaDYBPTKsezT0CVks4i)
+![](uml/use_case_web_client.png)
 # Automatic client use case diagram
-![Automatic client](https://drive.google.com/open?id=1zWUdb_X3d-pP20xlPieGTQIDTOV5Oh89)
+![](uml/use_case_automatic_client.png)
