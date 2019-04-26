@@ -245,13 +245,14 @@ Header:
 ```
 URL:
 
-|    Name   |Required|  Type |   Description                                                                                                            |Default value|
-|-----------|--------|-------|--------------------------------------------------------------------------------------------------------------------------|-------------|
-|    name   |optional| String|Returns hosts matching exact name.                                                                                        |             |
-| name_like |optional| String|Returns hosts with name containing given phrase.                                                                          |             |
-|    top    |optional|Integer|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.|             |
-|metric_type|optional| Array |Specifies type of metric to limit search. Must be present for top operation.                                              |             |
-| recursive |optional|Boolean|Yields all information for each individual host (metrics etc)                                                             |    false    |
+|    Name    |Required|  Type |   Description                                                                                                             |Default value|
+|------------|--------|-------|---------------------------------------------------------------------------------------------------------------------------|-------------|
+|    name    |optional| String|Returns hosts matching exact name.                                                                                         |             |
+| name_like  |optional| String|Returns hosts with name containing given phrase.                                                                           |             |
+|    top     |optional|Integer|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_types parameter to be specified.|             |
+|metric_types|optional| Array |Specifies what types of metric the host must have measured. Must be present for top operation.                             |             |
+| recursive  |optional|Boolean|Yields all information for each individual host (metrics etc)                                                              |    false    |
+
 
 #### Response
 Success: 200
