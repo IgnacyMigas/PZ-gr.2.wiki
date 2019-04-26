@@ -83,12 +83,12 @@ Header:
 ```
 URL:
 
-|  Name   |Required|  Type |   Description                                                             |Default value|
-|---------|--------|-------|---------------------------------------------------------------------------|-------------|
-|name_like|optional| String|Narrows down the list to contain only metrics of name containing string    |             |
-|  type   |optional| String|Narrows down the list to contain only metrics of given type(s)             |             |
-|  meta   |optional|Boolean|Adds to response object list description of metrics in the system          |    false    |
-|recursive|optional|Boolean|Yields all information for each individual metrics (host, type etc)        |    false    |
+|  Name   |Required|  Type |   Description                                                                        |Default value|
+|---------|--------|-------|--------------------------------------------------------------------------------------|-------------|
+|name_like|optional| String|Narrows down the list to contain only metrics of name containing string               |             |
+|  type   |optional| String|Narrows down the list to contain only metrics of given type(s)                        |             |
+|recursive|optional|Boolean|Yields all information for each individual metrics (host, type etc)                   |    false    |
+|  meta   |optional| String|Adds to response ('true') or only yields ('only') description of metrics in the system|   'false'   |
 
 #### Response
 Success: 200
@@ -100,6 +100,15 @@ Success: 200
                    "monitor-id": "<unique name of monitor>"
                 }
              ],
+   "meta":{
+      "types":[]
+   }
+}
+```
+
+If meta='only':
+```
+{
    "meta":{
       "types":[]
    }
