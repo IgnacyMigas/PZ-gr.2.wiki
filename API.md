@@ -86,7 +86,7 @@ URL:
 |  Name   |Required|  Type |   Description                                                                        |Default value|
 |---------|--------|-------|--------------------------------------------------------------------------------------|-------------|
 |name_like|optional| String|Narrows down the list to contain only metrics of name containing string               |             |
-|  type   |optional| String|Narrows down the list to contain only metrics of given type(s)                        |             |
+|  type   |optional| Array |Narrows down the list to contain only metrics of given type(s)                        |             |
 |recursive|optional|Boolean|Yields all information for each individual metrics (host, type etc)                   |    false    |
 |  meta   |optional| String|Adds to response ('true') or only yields ('only') description of metrics in the system|   'false'   |
 
@@ -250,7 +250,8 @@ URL:
 |    name   |optional| String|Returns hosts matching exact name.                                                                                        |             |
 | name_like |optional| String|Returns hosts with name containing given phrase.                                                                          |             |
 |    top    |optional|Integer|Returns [n] top hosts for specified metric. [n] is value of top parameter, requires metric_type parameter to be specified.|             |
-|metric_type|optional| String|Specifies type of metric to limit search. Must be present for top operation.                                              |             |
+|metric_type|optional| Array |Specifies type of metric to limit search. Must be present for top operation.                                              |             |
+| recursive |optional|Boolean|Yields all information for each individual host (metrics etc)                                                             |    false    |
 
 #### Response
 Success: 200
