@@ -356,7 +356,7 @@ Failure: 400, 401
 ### GET
 Returns a list of all metrics aggregated by the monitor.
 #### Parameters
-as for [User API](API#v1metrics)
+as for [API Gateway](API#v1metrics)
 
 #### Response
 Success: 200
@@ -378,7 +378,7 @@ Failure: 400, 401
 ### POST
 Creates a compound metric.
 #### Parameters
-as for [User API](API#parameters-1)
+as for [API Gateway](API#parameters-1)
 
 #### Response
 Success: 201 
@@ -485,7 +485,7 @@ Failure: 400, 401
 ### GET
 Returns a list of all host being monitored by the monitor.
 #### Parameters
-as for [User API](API#parameters-5)
+as for [API Gateway](API#parameters-5)
 
 #### Response
 Success: 200
